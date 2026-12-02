@@ -72,7 +72,7 @@ function plantilla({ etiqueta, etiquetaColor, titulo, bajada, pedido, extra = ""
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#151515;border-radius:14px;margin:0 0 16px">
             <tr>
               <td style="padding:18px 20px;color:#bdbdb8;font-size:13px">Pedido <b style="color:#ffffff;letter-spacing:.5px;white-space:nowrap">${esc(pedido.id)}</b></td>
-              <td align="right" style="padding:18px 20px;color:#d8ff3f;font-size:24px;font-weight:800">${fmt(pedido.total)}</td>
+              ${pedido.total != null ? `<td align="right" style="padding:18px 20px;color:#d8ff3f;font-size:24px;font-weight:800">${fmt(pedido.total)}</td>` : ""}
             </tr>
           </table>
           ${extra}
@@ -115,12 +115,12 @@ function armarMail(pedido, tipo) {
     bajada,
     pedido,
     filas: [
-      fila("Producto", `${esc(pedido.producto)} · ${esc(pedido.variante)}`),
+      fila("Producto", `${esc(pedido.producto)} · ${esc(pedido.varianteTexto || pedido.variante)}`),
       fila("Cliente", esc(pedido.nombre)),
       fila("WhatsApp", esc(pedido.telefono)),
       fila("Email", esc(pedido.email)),
       fila("Entrega", esc(pedido.entrega)),
-      fila("Envío", pedido.envio ? fmt(pedido.envio) : "Sin costo"),
+      fila("Envío", pedido.envio ? fmt(pedido.envio) : pedido.envioGratis ? "Gratis (pack x2)" : "Sin costo"),
       fila("Descuento", pedido.descuento ? `−${fmt(pedido.descuento)} · código ${esc(pedido.cupon)}` : ""),
       fila("Pago", pago),
       fila("Comentarios", esc(pedido.comentarios)),
@@ -139,7 +139,7 @@ function armarMail(pedido, tipo) {
     titulo, bajada, "",
     `Pedido: ${pedido.id}`,
     `Total: ${fmt(pedido.total)}`,
-    `Producto: ${pedido.producto} · ${pedido.variante}`,
+    `Producto: ${pedido.producto} · ${pedido.varianteTexto || pedido.variante}`,
     `Cliente: ${pedido.nombre} · ${pedido.telefono}${pedido.email ? " · " + pedido.email : ""}`,
     `Entrega: ${pedido.entrega}`,
     `Pago: ${NOMBRE_PAGO[pedido.pago] || pedido.pago}`,
@@ -157,9 +157,9 @@ function armarMailCliente(pedido, tipo) {
   const nombre = primerNombre(pedido.nombre);
   const hola = nombre ? `¡Hola, ${nombre}! ` : "¡Hola! ";
   const filasBase = [
-    fila("Producto", `${esc(pedido.producto)} · ${esc(pedido.variante === "iOS" ? "iPhone (iOS)" : pedido.variante)}`),
+    fila("Producto", `${esc(pedido.producto)} · ${esc(pedido.varianteTexto || (pedido.variante === "iOS" ? "iPhone (iOS)" : pedido.variante))}`),
     fila("Entrega", esc(pedido.direccion ? pedido.entrega : `Retiro en ${CONFIG.lugarRetiro(pedido.entrega)}`)),
-    fila("Envío", pedido.envio ? fmt(pedido.envio) : "Sin costo"),
+    fila("Envío", pedido.envio ? fmt(pedido.envio) : pedido.envioGratis ? "Gratis (pack x2)" : "Sin costo"),
     fila("Descuento", pedido.descuento ? `−${fmt(pedido.descuento)} (${esc(pedido.cupon)})` : ""),
     fila("Pago", esc(NOMBRE_PAGO[pedido.pago] || pedido.pago)),
   ].join("");
@@ -247,7 +247,7 @@ function armarMailCliente(pedido, tipo) {
     titulo, bajada, "", ...textoExtra, textoExtra.length ? "" : null,
     `Pedido: ${pedido.id}`,
     `Total: ${fmt(pedido.total)}`,
-    `Producto: ${pedido.producto} · ${pedido.variante}`,
+    `Producto: ${pedido.producto} · ${pedido.varianteTexto || pedido.variante}`,
     `Entrega: ${pedido.entrega}`,
     "",
     efectivo ? null : `Ver tu pedido: ${linkPedido(pedido)}`,
@@ -317,4 +317,49 @@ async function notificarCliente(pedido, tipo) {
 /* Qué mail le corresponde al cliente cuando el pedido pasa a un estado. */
 const AVISO_POR_ESTADO = { "Pago confirmado": "pagado", Despachado: "despachado", "Listo para retirar": "retirar" };
 
-module.exports = { notificarVenta, notificarCliente, armarMail, armarMailCliente, AVISO_POR_ESTADO };
+/*
+  Botón de arrepentimiento (Res. 424/2020): aviso a la tienda y constancia al cliente con el código de trámite.
+  sol = { codigo, pedido, nombre, email, telefono, motivo, creado, total? }
+*/
+function armarMailArrepentimiento(sol, paraCliente) {
+  const filas = [
+    fila("Código de trámite", `<span style="letter-spacing:.5px">${esc(sol.codigo)}</span>`),
+    fila("Pedido", esc(sol.pedido)),
+    fila("Nombre", esc(sol.nombre)),
+    paraCliente ? "" : fila("Email", sol.email ? `<a href="mailto:${esc(sol.email)}" style="color:#151515">${esc(sol.email)}</a>` : ""),
+    paraCliente ? "" : fila("WhatsApp", esc(sol.telefono)),
+    fila("Motivo", esc(sol.motivo)),
+    fila("Fecha", esc(new Date(sol.creado).toLocaleString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" }))),
+  ].join("");
+  const titulo = paraCliente ? "Recibimos tu solicitud de arrepentimiento" : "Solicitud de arrepentimiento";
+  const bajada = paraCliente
+    ? `Hola ${primerNombre(sol.nombre)}, registramos tu pedido de revocación de compra. Guardá este código de trámite: en menos de 24 hs hábiles te contactamos para coordinar la devolución del producto y el reintegro del dinero.`
+    : "Un cliente usó el botón de arrepentimiento. Tenés que contactarlo y coordinar la devolución y el reintegro.";
+  const botones = paraCliente
+    ? boton("Escribinos por WhatsApp", waTienda(`Hola! Hice una solicitud de arrepentimiento, código ${sol.codigo}.`), true)
+    : boton("Responder por WhatsApp", sol.telefono ? `https://wa.me/${String(sol.telefono).replace(/\D/g, "")}` : "", true);
+  const html = plantilla({
+    etiqueta: "Arrepentimiento",
+    etiquetaColor: "#ffd27a",
+    titulo,
+    bajada,
+    pedido: { id: sol.pedido, total: sol.total ?? null },
+    filas,
+    botones,
+    pie: "Derecho de revocación: Ley 24.240 art. 34 y Resolución 424/2020. Plazo: 10 días corridos desde la entrega.",
+  });
+  const texto = [titulo, "", bajada, "", `Código de trámite: ${sol.codigo}`, `Pedido: ${sol.pedido}`, `Motivo: ${sol.motivo || "-"}`].join("\n");
+  return { asunto: `${titulo} · ${sol.codigo}`, html, texto };
+}
+
+/* Envía el aviso a la tienda y, si se puede, la constancia al cliente. Nunca lanza error. */
+async function notificarArrepentimiento(sol) {
+  const tienda = armarMailArrepentimiento(sol, false);
+  await enviar({ to: listaTienda(), replyTo: sol.email, ...tienda, idempotencia: `arrep-${sol.codigo}` });
+  if (clienteHabilitado() && sol.email) {
+    const cliente = armarMailArrepentimiento(sol, true);
+    await enviar({ to: [sol.email], replyTo: listaTienda()[0], ...cliente, idempotencia: `arrep-cliente-${sol.codigo}` });
+  }
+}
+
+module.exports = { notificarVenta, notificarCliente, notificarArrepentimiento, armarMail, armarMailCliente, armarMailArrepentimiento, AVISO_POR_ESTADO };

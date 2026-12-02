@@ -30,15 +30,16 @@
         <fieldset class="ck-block">
           <legend>1. Producto</legend>
           <label class="option"><input type="radio" name="producto" value="1" /><span><b>1 LOKEBU</b> <small>$39.990</small></span></label>
-          <label class="option"><input type="radio" name="producto" value="2" /><span><b>Pack x2</b> <small>$69.990 · ahorrás $9.990</small></span></label>
+          <label class="option"><input type="radio" name="producto" value="2" /><span><b>Pack x2 <em class="tag">Envío gratis</em></b> <small>$69.990 · ahorrás $9.990 · podés combinar iPhone y Android</small></span></label>
           <p class="field-error" data-error-for="producto" hidden>Elegí un producto.</p>
         </fieldset>
 
         <fieldset class="ck-block">
           <legend>2. Tu teléfono</legend>
-          <p class="hint">Elegí la variante que corresponde. Si tenés dudas, escribinos antes de pagar.</p>
-          <label class="option"><input type="radio" name="variante" value="iOS" /><span><b>iPhone (iOS)</b></span></label>
-          <label class="option"><input type="radio" name="variante" value="Android" /><span><b>Android</b></span></label>
+          <p class="hint" id="variante-hint">Elegí la variante que corresponde a tu celular. Si tenés dudas, escribinos antes de pagar.</p>
+          <label class="option"><input type="radio" name="variante" value="iOS" /><span><b data-unidad="iPhone (iOS)" data-pack="2 para iPhone (iOS)">iPhone (iOS)</b></span></label>
+          <label class="option"><input type="radio" name="variante" value="Android" /><span><b data-unidad="Android" data-pack="2 para Android">Android</b></span></label>
+          <label class="option" id="opt-mixto" hidden><input type="radio" name="variante" value="Mixto" /><span><b>1 para iPhone + 1 para Android</b> <small>Ideal si en tu casa hay celulares distintos.</small></span></label>
           <p class="field-error" data-error-for="variante" hidden>Elegí una variante.</p>
         </fieldset>
 
@@ -56,7 +57,7 @@
 
         <fieldset class="ck-block">
           <legend>4. Entrega</legend>
-          <label class="option"><input type="radio" name="entrega" value="envio" /><span><b>Envío a domicilio por Correo Argentino</b> <small>A todo el país, 2 a 5 días hábiles. El costo se calcula con tu provincia y código postal.</small></span></label>
+          <label class="option"><input type="radio" name="entrega" value="envio" /><span><b>Envío a domicilio por Correo Argentino</b> <small>A todo el país, 2 a 5 días hábiles. Gratis en el pack x2; en 1 unidad el costo se calcula con tu provincia y código postal.</small></span></label>
           <label class="option"><input type="radio" name="entrega" value="retiro-ituzaingo" /><span><b>Retiro en Ituzaingó</b> <small>Mansilla 928, Ituzaingó · coordinamos día y horario por WhatsApp.</small></span></label>
           <label class="option"><input type="radio" name="entrega" value="retiro-luzuriaga" /><span><b>Retiro en Villa Luzuriaga</b> <small>Thames 689, Villa Luzuriaga · coordinamos día y horario por WhatsApp.</small></span></label>
           <p class="field-error" data-error-for="entrega" hidden>Elegí cómo recibirlo.</p>
@@ -128,7 +129,7 @@
 
         <label class="check">
           <input type="checkbox" name="politicas" />
-          <span>Leí y acepto las <a href="politicas.html" target="_blank" rel="noopener">Políticas de compra</a>, incluida la garantía de 6 meses y el derecho de arrepentimiento de 10 días.</span>
+          <span>Leí y acepto las <a href="politicas.html" target="_blank" rel="noopener">Políticas de compra</a>, incluida la garantía de 12 meses y el derecho de arrepentimiento de 10 días.</span>
         </label>
         <p class="field-error" data-error-for="politicas" hidden>Tenés que aceptar las políticas para continuar.</p>
 
@@ -149,7 +150,7 @@
         <ul class="trust-list">
           <li><b>Pago protegido.</b> Con Mercado Pago, los datos de tu tarjeta los procesa Mercado Pago: nosotros nunca los vemos.</li>
           <li><b>Envío con seguimiento.</b> Te pasamos el número de Correo Argentino cuando despachamos.</li>
-          <li><b>6 meses de garantía</b> y 10 días para arrepentirte.</li>
+          <li><b>12 meses de garantía</b> y 10 días para arrepentirte.</li>
         </ul>
       </aside>
     </div>

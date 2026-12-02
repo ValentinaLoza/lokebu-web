@@ -161,7 +161,7 @@ function mapa(t, d, titulo, sub, pin) {
   anim(div.querySelector(".cel"), [{ transform: "translateY(200px) scale(.9)" }, { transform: "none" }], t, .4);
   anim(div.querySelector(".pin"), [{ opacity: 0, transform: "translate(-50%,-180%) scale(.5)" }, { opacity: 1, transform: "translate(-50%,-100%) scale(1)" }], t + .5, .45, { easing: "cubic-bezier(.2,1.5,.4,1)" });
   anim(div.querySelector(".hoja"), [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], t + .8, .35);
-  const a = document.createElement("p"); a.className = "aviso"; a.style.top = "1530px"; a.textContent = "SIMULACIÓN · SE CONSULTA EN BUSCAR O ENCONTRAR MI DISPOSITIVO"; sec.appendChild(a);
+  const a = document.createElement("p"); a.className = "aviso"; a.style.top = "1530px"; a.textContent = "SIMULACIÓN · SE CONSULTA EN ENCONTRAR (IPHONE) O FIND HUB (ANDROID)"; sec.appendChild(a);
   anim(a, [{ opacity: 0 }, { opacity: 1 }], t + .3, .2); anim(a, [{ opacity: 1 }, { opacity: 0 }], t + d, .05, { fill: "forwards" });
 }
 function numero(n, t, hasta, top) {
@@ -273,7 +273,7 @@ if (v === "ritmo-razones") {
   numero("2", 4.85, 7.95, 1580); tt(["Si no la encontrás,", "*la ves en el celu"], 5, 7.95, { top: 200 });
   foto("../../assets/images/charging.webp", 8, 3, { oscuro: true });
   numero("3", 8.05, 10.95); tt(["Se carga", "*apoyándola"], 8.2, 10.95, { abajo: true });
-  const l = plano(`<div class="lista"><div><i>✓</i>iPhone o Android</div><div><i>✓</i>6 meses de garantía</div><div><i>✓</i>Envíos a todo el país</div></div>`, 11, 2.6, { golpe: false });
+  const l = plano(`<div class="lista"><div><i>✓</i>iPhone o Android</div><div><i>✓</i>12 meses de garantía</div><div><i>✓</i>Envíos a todo el país</div></div>`, 11, 2.6, { golpe: false });
   l.style.background = "#0d0d0d";
   l.querySelectorAll(".lista div").forEach((d, i) => anim(d, [{ opacity: 0, transform: "translateX(-100px)" }, { opacity: 1, transform: "none" }], 11.1 + i * .35, .3));
   tt(["Y además…"], 11.05, 13.55, { top: 360 });

@@ -1,0 +1,26 @@
+/* Guía de vinculación */
+.guia-wrap{max-width:760px}
+.guia h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+.guia-intro{font-size:1.08rem;color:var(--muted);margin-bottom:30px}
+.guia-tabs{display:inline-flex;gap:6px;padding:6px;background:var(--paper-2);border-radius:999px;margin-bottom:28px}
+.guia-tabs button{border:0;background:transparent;color:var(--ink);padding:12px 26px;border-radius:999px;font-weight:800;cursor:pointer}
+.guia-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.guia-panel{animation:guiaIn .25s ease}
+@keyframes guiaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.guia-video{margin-bottom:24px;border-radius:22px;overflow:hidden;background:#111;max-width:360px}
+.guia-video video{display:block;width:100%;height:auto}
+.guia-antes{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:26px}
+.guia-antes ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.guia-antes li{margin:4px 0}
+.guia-pasos{list-style:none;counter-reset:paso;padding:0;margin:0 0 20px}
+.guia-pasos li{counter-increment:paso;position:relative;padding:4px 0 22px 58px}
+.guia-pasos li::before{content:counter(paso);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--lime);color:#121212;font-weight:800;display:grid;place-items:center}
+.guia-pasos li:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:2px;width:2px;background:var(--line)}
+.guia-pasos li{font-size:1.05rem}
+.guia-pasos li span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+.guia-nota{font-size:.88rem;color:var(--muted)}
+.guia-nota a{text-decoration:underline}
+.guia-ayuda{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--ink);color:#fff;border-radius:24px;padding:24px 28px}
+.guia-ayuda b{display:block;font-size:1.1rem}
+.guia-ayuda span{color:rgba(255,255,255,.7);font-size:.92rem}
+@media (max-width:560px){.guia-ayuda{flex-direction:column;align-items:flex-start}.guia-ayuda .btn{width:100%}.guia-tabs{display:flex}.guia-tabs button{flex:1}}

@@ -13,7 +13,23 @@
       "2": { nombre: "Pack x2 LOKEBU", precio: 69990, unidades: 2 },
     },
 
-    variantes: ["iOS", "Android"],
+    // Variante según el celular. "Mixto" (1 iPhone + 1 Android) solo existe en el pack x2.
+    variantes: ["iOS", "Android", "Mixto"],
+    variantesSoloPack: ["Mixto"],
+
+    // Productos con envío a domicilio gratis (el costo del correo lo absorbe la tienda).
+    envioGratis: ["2"],
+
+    // Garantía de LOKEBU (la ley exige un mínimo de 6 meses; ofrecemos más).
+    garantiaMeses: 12,
+
+    // Data Fiscal de ARCA (formulario 960/D). Se completa con los datos del código que da ARCA:
+    // link = el href del código (ej. "http://qr.afip.gob.ar/?qr=XXXX"), imagen = el src del <img>.
+    // Mientras estén vacíos, el pie de la web no muestra nada.
+    dataFiscal: { link: "", imagen: "" },
+    // Videos de la guía de vinculación (guia.html). Subí el archivo a assets/videos/ y poné acá su ruta,
+    // ej: ios: "assets/videos/vinculacion-ios.mp4". Vacío = no se muestra.
+    videosGuia: { ios: "", android: "" },
 
     retiros: {
       "retiro-ituzaingo": "Retiro en Mansilla 928, Ituzaingó",
@@ -96,6 +112,21 @@
     const final = Math.round((precio * (100 - c.porcentaje)) / 100 / 10) * 10;
     return precio - final;
   };
+
+  // Nombre de la variante para mostrar ("iPhone (iOS)", "Android", "1 iPhone + 1 Android").
+  // En el pack, "iOS" y "Android" son 2 unidades iguales.
+  CONFIG.nombreVariante = function (variante, productoId) {
+    const pack = productoId === "2";
+    if (variante === "Mixto") return "1 iPhone + 1 Android";
+    if (variante === "iOS") return pack ? "2 iPhone (iOS)" : "iPhone (iOS)";
+    if (variante === "Android") return pack ? "2 Android" : "Android";
+    return String(variante || "");
+  };
+  CONFIG.varianteValida = function (variante, productoId) {
+    if (!CONFIG.variantes.includes(variante)) return false;
+    return productoId === "2" || !CONFIG.variantesSoloPack.includes(variante);
+  };
+  CONFIG.tieneEnvioGratis = (productoId) => CONFIG.envioGratis.includes(String(productoId));
 
   CONFIG.costoEnvio = function (provincia, cp) {
     const zona = CONFIG.zonaEnvio(provincia, cp);

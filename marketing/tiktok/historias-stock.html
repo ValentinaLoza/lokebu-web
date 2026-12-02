@@ -147,7 +147,7 @@ for (const p of H.planos) {
   anim(div, [{ opacity: 1 }, { opacity: 0 }], p.t + p.d - FUNDIDO / 2, FUNDIDO, { fill: "forwards" });
   if (p.rotulo) { const r = document.createElement("p"); r.className = "rotulo"; r.textContent = p.rotulo[0]; sec.appendChild(r); texto(r, p.rotulo[1], p.rotulo[2]); }
   if (p.cartel) { const c = document.createElement("p"); c.className = "cartel"; c.innerHTML = p.cartel[0]; if (p.cartelArriba) c.style.top = "190px"; sec.appendChild(c); texto(c, p.cartel[1], p.cartel[2]); }
-  if (p.aviso) { const a = document.createElement("p"); a.className = "aviso"; a.style.top = "1720px"; a.textContent = "SIMULACIÓN · LA UBICACIÓN SE CONSULTA EN BUSCAR O ENCONTRAR MI DISPOSITIVO"; sec.appendChild(a); anim(a, [{ opacity: 0 }, { opacity: 1 }], p.aviso, .5); anim(a, [{ opacity: 1 }, { opacity: 0 }], p.t + p.d - .2, .3, { fill: "forwards" }); }
+  if (p.aviso) { const a = document.createElement("p"); a.className = "aviso"; a.style.top = "1720px"; a.textContent = "SIMULACIÓN · SE CONSULTA EN ENCONTRAR O FIND HUB"; sec.appendChild(a); anim(a, [{ opacity: 0 }, { opacity: 1 }], p.aviso, .5); anim(a, [{ opacity: 1 }, { opacity: 0 }], p.t + p.d - .2, .3, { fill: "forwards" }); }
 }
 anim(sec.querySelector(".final"), [{ opacity: 0 }, { opacity: 1 }], H.fin, .8);
 

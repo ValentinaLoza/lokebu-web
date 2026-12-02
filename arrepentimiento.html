@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Botón de arrepentimiento | LOKEBU</title>
+  <meta name="description" content="Revocá tu compra en LOKEBU dentro de los 10 días corridos desde que la recibiste. Trámite simple, sin costo y con código de constancia." />
+  <link rel="canonical" href="https://lokebu.com.ar/arrepentimiento.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="LOKEBU inicio"><span>lokebu</span><i></i></a>
+      <a class="text-link" href="index.html">← Volver a la tienda</a>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="track-wrap">
+      <div class="track-card">
+        <span class="eyebrow">BOTÓN DE ARREPENTIMIENTO</span>
+        <h1>Revocar mi compra</h1>
+        <p class="track-sub">Tenés <b>10 días corridos</b> desde que recibiste el producto para arrepentirte, sin dar explicaciones y sin costo (Ley 24.240, art. 34, y Resolución 424/2020). El producto tiene que volver sin uso y con su caja. Te devolvemos el dinero por el mismo medio de pago.</p>
+
+        <form class="track-form" id="arrep-form" novalidate>
+          <label>Número de pedido
+            <input type="text" name="pedido" placeholder="LK-2612-ABC123" autocomplete="off" required maxlength="30" />
+          </label>
+          <label>Nombre y apellido
+            <input type="text" name="nombre" autocomplete="name" required maxlength="80" />
+          </label>
+          <label>Email (te mandamos la constancia)
+            <input type="email" name="email" autocomplete="email" required maxlength="120" />
+          </label>
+          <label>WhatsApp
+            <input type="tel" name="telefono" placeholder="11 1234 5678" autocomplete="tel" required maxlength="25" />
+          </label>
+          <label>Motivo <span class="label-note">(opcional)</span>
+            <input type="text" name="motivo" maxlength="600" />
+          </label>
+          <div class="hp" aria-hidden="true"><label>Empresa<input type="text" name="empresa" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn btn-dark btn-xl btn-block" type="submit">Enviar solicitud</button>
+          <p class="track-err" id="arrep-err" role="alert" hidden></p>
+        </form>
+
+        <div class="track-result" id="arrep-ok" hidden>
+          <div class="track-estado">Solicitud registrada ✓</div>
+          <div class="track-sub">Tu código de trámite es <b id="arrep-codigo"></b>. Guardalo: también te lo mandamos por mail. En menos de 24 hs hábiles te escribimos para coordinar la devolución.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <a class="brand footer-brand" href="index.html"><span>lokebu</span><i></i></a>
+      <p>© <span id="year"></span> LOKEBU. Buenos Aires, Argentina.</p>
+      <div class="footer-links"><a href="index.html">Tienda</a><a href="seguimiento.html">Seguí tu pedido</a><a href="politicas.html">Políticas de compra</a></div>
+    </div>
+  </footer>
+
+  <script src="tienda-config.js"></script>
+  <script src="arrepentimiento.js"></script>
+</body>
+</html>
