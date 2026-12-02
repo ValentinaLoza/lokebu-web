@@ -49,7 +49,7 @@
 
     // Códigos de descuento: se aplican solo al precio del producto (no al envío).
     cupones: {
-      TIKTOK: { porcentaje: 5, nombre: "Descuento TikTok" },
+      TIKTOK: { porcentaje: 10, nombre: "Descuento TikTok" },
     },
 
     // Formas de pago. "efectivo" solo se ofrece con retiro en persona.
