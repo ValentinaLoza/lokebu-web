@@ -103,7 +103,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 <section class="video" data-v="ritmo-necesitabas" data-dur="14"></section>
 
 <script>
-const C = { precio1: 29990, precio2: 49990, pct: 5, codigo: "TIKTOK" };
+const C = { precio1: 39990, precio2: 69990, pct: 10, codigo: "TIKTOK" };
 const fmt = (n) => "$" + Number(n).toLocaleString("es-AR");
 const conDesc = (p) => p - Math.round((p * C.pct) / 100);
 const SENAL = `<svg class="senal" viewBox="0 0 48 32"><circle cx="24" cy="16" r="3.2"/><path d="M17.5 9.5a9 9 0 0 0 0 13M30.5 9.5a9 9 0 0 1 0 13M12.5 5a15.5 15.5 0 0 0 0 22M35.5 5a15.5 15.5 0 0 1 0 22M7.5 1a22 22 0 0 0 0 30M40.5 1a22 22 0 0 1 0 30"/></svg>`;
@@ -198,7 +198,7 @@ if (v === "ritmo-grosor") {
   tt(["Entra en la billetera"], 9.25, 10.55, { abajo: true });
   mapa(10.6, 2.2, "Billetera · Café", "Última ubicación hace 2 min", [64, 30]);
   tt(["y la ves", "*desde tu celu"], 10.7, 12.75);
-  cierre(12.8, `desde ${fmt(C.precio1)} · 5% off con ${C.codigo}`);
+  cierre(12.8, `desde ${fmt(C.precio1)} · 10% off con ${C.codigo}`);
 }
 
 /* ============ 2. "POV: sos la persona que pierde todo" (15 s) ============ */
@@ -219,7 +219,7 @@ if (v === "ritmo-pov") {
   tt(["La abrís en el celu", "y *ves dónde quedó"], 8.8, 11.25);
   foto("../../assets/images/thinness.webp", 11.3, 1.6);
   tt(["*1,8 mm · iPhone o Android"], 11.35, 12.85, { abajo: true });
-  cierre(12.9, `desde ${fmt(C.precio1)} · 5% off con ${C.codigo}`);
+  cierre(12.9, `desde ${fmt(C.precio1)} · 10% off con ${C.codigo}`);
 }
 
 /* ============ 3. Código TIKTOK (13 s) ============ */
@@ -235,9 +235,9 @@ if (v === "ritmo-codigo") {
   anim(filas[0], [{ opacity: 0, transform: "translateX(-120px)" }, { opacity: 1, transform: "none" }], 2.7, .35);
   anim(filas[1], [{ opacity: 0, transform: "translateX(120px)" }, { opacity: 1, transform: "none" }], 3.1, .35);
   anim(pre.querySelector(".codigo"), [{ opacity: 0, transform: "scale(.5)" }, { opacity: 1, transform: "scale(1.1)" }, { opacity: 1, transform: "scale(1)" }], 4.4, .45);
-  tt(["*5% off con el código"], 2.7, 9.7, { top: 360 });
+  tt(["*10% off con el código"], 2.7, 9.7, { top: 360 });
   tt(["Envíos a todo el país 📦", "Cuotas con Mercado Pago 💳"], 6.4, 9.7, { abajo: true });
-  cierre(9.8, `Código ${C.codigo} · 5% off`);
+  cierre(9.8, `Código ${C.codigo} · 10% off`);
 }
 
 /* ============ 4. Prueba social (15 s) ============ */
@@ -260,7 +260,7 @@ if (v === "ritmo-resena") {
   tt(["la ves *desde el celu"], 10, 11.45);
   foto("../../assets/images/charging.webp", 11.5, 1.2);
   tt(["se carga *sin cables"], 11.55, 12.65);
-  cierre(12.7, `5% off con el código ${C.codigo}`);
+  cierre(12.7, `10% off con el código ${C.codigo}`);
 }
 
 /* ============ 5. 3 razones (16 s) ============ */
@@ -277,7 +277,7 @@ if (v === "ritmo-razones") {
   l.style.background = "#0d0d0d";
   l.querySelectorAll(".lista div").forEach((d, i) => anim(d, [{ opacity: 0, transform: "translateX(-100px)" }, { opacity: 1, transform: "none" }], 11.1 + i * .35, .3));
   tt(["Y además…"], 11.05, 13.55, { top: 360 });
-  cierre(13.6, `desde ${fmt(C.precio1)} · 5% off con ${C.codigo}`);
+  cierre(13.6, `desde ${fmt(C.precio1)} · 10% off con ${C.codigo}`);
 }
 
 /* ============ 6. Cosas que no sabías que necesitabas (14 s) ============ */
@@ -296,7 +296,7 @@ if (v === "ritmo-necesitabas") {
   const cont = plano(`<div class="contador" style="top:700px"><b>+25</b><span>ya la compraron</span><small>en Mercado Libre</small></div>`, 8.7, 2, { golpe: false });
   cont.style.background = "#0d0d0d";
   tt(["Se llama *LOKEBU"], 8.75, 10.65, { top: 360 });
-  cierre(10.7, `Código ${C.codigo} · 5% off · Seguime para la parte 2`);
+  cierre(10.7, `Código ${C.codigo} · 10% off · Seguime para la parte 2`);
 }
 
 window.__duracion = Number(sec.dataset.dur);

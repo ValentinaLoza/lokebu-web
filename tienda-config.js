@@ -9,8 +9,8 @@
     whatsapp: "5491135941335",
 
     productos: {
-      "1": { nombre: "1 LOKEBU", precio: 29990, unidades: 1 },
-      "2": { nombre: "Pack x2 LOKEBU", precio: 49990, unidades: 2 },
+      "1": { nombre: "1 LOKEBU", precio: 39990, unidades: 1 },
+      "2": { nombre: "Pack x2 LOKEBU", precio: 69990, unidades: 2 },
     },
 
     variantes: ["iOS", "Android"],
@@ -49,7 +49,7 @@
 
     // Códigos de descuento: se aplican solo al precio del producto (no al envío).
     cupones: {
-      TIKTOK: { porcentaje: 5, nombre: "Descuento TikTok" },
+      TIKTOK: { porcentaje: 10, nombre: "Descuento TikTok" },
     },
 
     // Formas de pago. "efectivo" solo se ofrece con retiro en persona.

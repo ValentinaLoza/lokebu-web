@@ -26,7 +26,7 @@ const VIDEOS = {
   // Publicidad (plantilla.html)
   "fina": { plantilla: "plantilla.html" },
   "billetera": { plantilla: "plantilla.html" },
-  "tres-usos": { plantilla: "plantilla.html" },
+  "tres-usos": { plantilla: "plantilla.html", liviano: true },
   "iphone-android": { plantilla: "plantilla.html" },
   "viaje": { plantilla: "plantilla.html" },
   "precio": { plantilla: "plantilla.html" },

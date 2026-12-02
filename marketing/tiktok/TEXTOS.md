@@ -40,7 +40,7 @@ Lo que más vende en TikTok es ver el producto en la mano. Grabá en vertical, c
 ### C. "Unboxing" (15 s)
 1. **Gancho:** caja cerrada. Texto: *"Llegó lo que pedí para no perder más la billetera."*
 2. Abrí la caja y mostrá la tarjeta, la carga inalámbrica y cómo entra en la billetera.
-3. Cierre con el precio: *"Desde $29.990."*
+3. Cierre con el precio: *"Desde $39.990."*
 
 ### D. "Respondo comentarios" (15 s)
 Cuando alguien pregunte algo, tocá **"Responder con video"** y contestalo grabándote. TikTok muestra mucho ese formato y responde dudas reales: ¿funciona con Android?, ¿cuánto dura la batería?, ¿cuánto tarda el envío?
@@ -74,7 +74,7 @@ Los nombres de los menús cambian seguido. Si no encontrás alguno, buscá "mens
 
 | Pregunta / palabras clave | Respuesta automática |
 |---|---|
-| **¿Cuánto sale?** · precio, cuánto, sale, valor | 1 LOKEBU: $29.990. Pack x2: $49.990 (ahorrás $9.990). Comprala en lokebu.com.ar 💳 Podés pagar con Mercado Pago (hasta en cuotas), transferencia o efectivo al retirar. |
+| **¿Cuánto sale?** · precio, cuánto, sale, valor | 1 LOKEBU: $39.990. Pack x2: $69.990 (ahorrás $9.990). Comprala en lokebu.com.ar 💳 Podés pagar con Mercado Pago (hasta en cuotas), transferencia o efectivo al retirar. |
 | **¿Hacen envíos?** · envío, envíos, mandan, llega | Sí, enviamos por Correo Argentino a todo el país. Cuesta desde $7.755 según tu zona y tarda de 2 a 5 días hábiles. El costo exacto lo ves en lokebu.com.ar con tu código postal. También podés retirarla sin costo en Ituzaingó o Villa Luzuriaga. |
 | **¿Funciona con mi celular?** · iphone, android, celular, compatible | Sí 📱 Hay variante para iPhone (se ubica en la app Buscar) y para Android (en Encontrar mi dispositivo). Elegís la tuya al comprar en lokebu.com.ar. |
 | **¿Cómo se carga? ¿Cuánto dura?** · batería, carga, dura | Se carga de forma inalámbrica, apoyándola en una base compatible. La batería puede durar hasta 6 meses según el uso. |
@@ -82,7 +82,7 @@ Los nombres de los menús cambian seguido. Si no encontrás alguno, buscá "mens
 | **¿Dónde la compro?** · comprar, link, dónde | 👉 lokebu.com.ar. Elegís el producto y la variante (iPhone o Android), y pagás con Mercado Pago, transferencia o efectivo al retirar. |
 
 ### Respuestas rápidas para comentarios (copiar y pegar)
-- **Precio:** "¡Hola! Sale $29.990 la unidad y $49.990 el pack x2. Está en lokebu.com.ar 🙌"
+- **Precio:** "¡Hola! Sale $39.990 la unidad y $69.990 el pack x2. Está en lokebu.com.ar 🙌"
 - **Envíos:** "¡Sí! Enviamos a todo el país por Correo Argentino 📦 Calculás el costo en lokebu.com.ar"
 - **Compatibilidad:** "Funciona con iPhone y con Android, elegís la variante al comprar 📱"
 - **Link:** "Está en el comentario fijado o en lokebu.com.ar 🛒"
