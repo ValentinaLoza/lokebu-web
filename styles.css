@@ -465,3 +465,18 @@ footer{background:#0f0f0f;color:#fff;padding:36px 0 26px}.footer-wrap{display:fl
 
 /* Aviso de código de descuento activo */
 .cupon-banner{position:relative;z-index:60;background:var(--lime);color:#151515;text-align:center;font-weight:800;font-size:.9rem;padding:10px 16px}
+
+/* "Antes de comprar": etiqueta, título y texto alineados entre las tarjetas (sin desniveles).
+   Las tarjetas comparten las filas de la grilla (subgrid): el título más largo marca la altura
+   de la fila de títulos y todos los textos arrancan a la misma altura. */
+@media(min-width:621px){
+  .info-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-height:0}
+  .info-card small{align-self:start}
+  .info-card h3{margin:0 0 12px;padding-top:44px;align-self:end}
+  .info-card p{align-self:start}
+}
+@media(max-width:620px){
+  /* En el carrusel del celular, el título va siempre a la misma distancia de la etiqueta */
+  .info-card{justify-content:flex-start}
+  .info-card h3{margin:28px 0 10px;padding-top:0}
+}
