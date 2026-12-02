@@ -88,10 +88,13 @@
     const c = String(codigo || "").trim().toUpperCase();
     return CONFIG.cupones[c] ? { codigo: c, ...CONFIG.cupones[c] } : null;
   };
-  // Monto del descuento en pesos, redondeado.
+  // Monto del descuento en pesos. El precio final se redondea a la decena más cercana
+  // (ej.: 39.990 con 10% = 35.990) y el descuento es la diferencia, así todo cierra.
   CONFIG.descuento = function (precio, codigo) {
     const c = CONFIG.cupon(codigo);
-    return c ? Math.round((precio * c.porcentaje) / 100) : 0;
+    if (!c) return 0;
+    const final = Math.round((precio * (100 - c.porcentaje)) / 100 / 10) * 10;
+    return precio - final;
   };
 
   CONFIG.costoEnvio = function (provincia, cp) {

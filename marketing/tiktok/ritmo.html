@@ -105,7 +105,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 <script>
 const C = { precio1: 39990, precio2: 69990, pct: 10, codigo: "TIKTOK" };
 const fmt = (n) => "$" + Number(n).toLocaleString("es-AR");
-const conDesc = (p) => p - Math.round((p * C.pct) / 100);
+const conDesc = (p) => Math.round((p * (100 - C.pct)) / 100 / 10) * 10; // igual que la tienda: redondeado a la decena
 const SENAL = `<svg class="senal" viewBox="0 0 48 32"><circle cx="24" cy="16" r="3.2"/><path d="M17.5 9.5a9 9 0 0 0 0 13M30.5 9.5a9 9 0 0 1 0 13M12.5 5a15.5 15.5 0 0 0 0 22M35.5 5a15.5 15.5 0 0 1 0 22M7.5 1a22 22 0 0 0 0 30M40.5 1a22 22 0 0 1 0 30"/></svg>`;
 const TARJETA = `<div class="escena3d"><div class="tarjeta"><div class="cuerpo">
   ${[-6, -4, -2, 0, 2, 4, 6].map((z) => `<i class="capa" style="transform:translateZ(${z * 0.9}px)"></i>`).join("")}
