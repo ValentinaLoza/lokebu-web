@@ -487,3 +487,5 @@ footer{background:#0f0f0f;color:#fff;padding:36px 0 26px}.footer-wrap{display:fl
 .btn-arrepentimiento:hover{border-color:#d8ff3f;color:#d8ff3f}
 .data-fiscal img{display:block;width:60px;height:auto}
 .paso-link{color:var(--ink);font-weight:800;text-decoration:underline;white-space:nowrap}
+/* Pasos: los títulos arrancan a la misma altura aunque un texto sea más largo. */
+@media (min-width:901px){.step-card{justify-content:flex-start}.step-card .step-number{margin-bottom:72px}}
