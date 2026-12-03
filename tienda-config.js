@@ -26,7 +26,7 @@
     // Data Fiscal de ARCA (formulario 960/D). Se completa con los datos del código que da ARCA:
     // link = el href del código (ej. "http://qr.afip.gob.ar/?qr=XXXX"), imagen = el src del <img>.
     // Mientras estén vacíos, el pie de la web no muestra nada.
-    dataFiscal: { link: "", imagen: "" },
+    dataFiscal: { link: "http://qr.afip.gob.ar/?qr=R_-8zhHcDo70CqeQAUTmrQ,,", imagen: "https://www.afip.gob.ar/images/f960/DATAWEB.jpg" },
     // Videos de la guía de vinculación (guia.html). Subí el archivo a assets/videos/ y poné acá su ruta,
     // ej: ios: "assets/videos/vinculacion-ios.mp4". Vacío = no se muestra.
     videosGuia: { ios: "", android: "" },
