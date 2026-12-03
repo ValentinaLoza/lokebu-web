@@ -14,7 +14,7 @@ Los videos salen **sin música** a propósito: al publicar, en TikTok tocá **"A
 | `lokebu-precio.mp4` | Te lo preguntaron todos: ¿cuánto sale? 💸 Envíos a todo el país y cuotas con Mercado Pago. #lokebu #tarjetarastreadora #precio #emprendimiento #argentina |
 
 **Comentario para fijar en cada video** (después de publicar, mantené apretado tu comentario y elegí "Fijar"):
-> 🛒 Comprala en lokebu.com.ar · Envíos a todo el país · iPhone o Android · 6 meses de garantía
+> 🛒 Comprala en lokebu.com.ar · Envíos a todo el país · iPhone o Android · 12 meses de garantía · Envío gratis en el pack x2
 
 **Ritmo recomendado:** 1 video por día durante la primera semana. Después, de 3 a 4 por semana. En Argentina los mejores horarios suelen ser de 12 a 14 h y de 19 a 22 h. Usá **TikTok Studio** (tiktok.com/tiktokstudio desde la compu) para **programarlos** de una sola vez.
 
@@ -33,7 +33,7 @@ Lo que más vende en TikTok es ver el producto en la mano. Grabá en vertical, c
 
 ### B. "La busqué desde el celular" (15 a 20 s)
 1. **Gancho:** cara de preocupación. Texto: *"Me olvidé la mochila en…"*
-2. Abrí la app Buscar (iPhone) o Encontrar mi dispositivo (Android) y mostrá la tarjeta en el mapa. **Mostrá solo la pantalla real**, sin inventar ubicaciones.
+2. Abrí la app Encontrar (iPhone) o Find Hub (Android) y mostrá la tarjeta en el mapa. **Mostrá solo la pantalla real**, sin inventar ubicaciones.
 3. Caminá hasta el lugar y sacá la mochila con la tarjeta adentro.
 4. Texto final: *"Por eso llevo una LOKEBU."*
 
@@ -76,9 +76,9 @@ Los nombres de los menús cambian seguido. Si no encontrás alguno, buscá "mens
 |---|---|
 | **¿Cuánto sale?** · precio, cuánto, sale, valor | 1 LOKEBU: $39.990. Pack x2: $69.990 (ahorrás $9.990). Comprala en lokebu.com.ar 💳 Podés pagar con Mercado Pago (hasta en cuotas), transferencia o efectivo al retirar. |
 | **¿Hacen envíos?** · envío, envíos, mandan, llega | Sí, enviamos por Correo Argentino a todo el país. Cuesta desde $7.755 según tu zona y tarda de 2 a 5 días hábiles. El costo exacto lo ves en lokebu.com.ar con tu código postal. También podés retirarla sin costo en Ituzaingó o Villa Luzuriaga. |
-| **¿Funciona con mi celular?** · iphone, android, celular, compatible | Sí 📱 Hay variante para iPhone (se ubica en la app Buscar) y para Android (en Encontrar mi dispositivo). Elegís la tuya al comprar en lokebu.com.ar. |
+| **¿Funciona con mi celular?** · iphone, android, celular, compatible | Sí 📱 Hay variante para iPhone (se ubica en la app Encontrar) y para Android (en Find Hub). Elegís la tuya al comprar en lokebu.com.ar; en el pack x2 podés llevar 1 de cada una. |
 | **¿Cómo se carga? ¿Cuánto dura?** · batería, carga, dura | Se carga de forma inalámbrica, apoyándola en una base compatible. La batería puede durar hasta 6 meses según el uso. |
-| **¿Tiene garantía?** · garantía, cambio, devolución | Sí: 6 meses de garantía por defectos de fabricación y 10 días para arrepentirte desde que la recibís. Todo está en lokebu.com.ar. |
+| **¿Tiene garantía?** · garantía, cambio, devolución | Sí: 12 meses de garantía por defectos de fabricación y 10 días para arrepentirte desde que la recibís. Todo está en lokebu.com.ar. |
 | **¿Dónde la compro?** · comprar, link, dónde | 👉 lokebu.com.ar. Elegís el producto y la variante (iPhone o Android), y pagás con Mercado Pago, transferencia o efectivo al retirar. |
 
 ### Respuestas rápidas para comentarios (copiar y pegar)

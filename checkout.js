@@ -16,7 +16,23 @@ function envioActual() {
   const cp = form.cp.value.trim();
   const prov = form.provincia.value;
   if (!prov || !/^\d{4}$/.test(cp)) return null;
-  return C.costoEnvio(prov, cp);
+  const costo = C.costoEnvio(prov, cp);
+  if (costo && C.tieneEnvioGratis(marcado("producto"))) return { ...costo, precio: 0, gratis: true };
+  return costo;
+}
+
+/* ---------- Variante: en el pack se puede elegir 2 iguales o 1 iPhone + 1 Android ---------- */
+function actualizarVariantes() {
+  const pack = marcado("producto") === "2";
+  form.querySelectorAll('input[name="variante"] + span b[data-unidad]').forEach((b) => {
+    b.textContent = pack ? b.dataset.pack : b.dataset.unidad;
+  });
+  $("opt-mixto").hidden = !pack;
+  const mixto = form.querySelector('input[name="variante"][value="Mixto"]');
+  if (!pack && mixto.checked) mixto.checked = false;
+  $("variante-hint").textContent = pack
+    ? "¿Para qué celulares son? Podés pedir las 2 iguales o 1 para iPhone y 1 para Android."
+    : "Elegí la variante que corresponde a tu celular. Si tenés dudas, escribinos antes de pagar.";
 }
 
 /* ---------- Código de descuento ---------- */
@@ -46,6 +62,7 @@ function aplicarCupon(codigo, silencioso) {
 
 /* ---------- Resumen ---------- */
 function updateSummary() {
+  actualizarVariantes();
   const p = productoActual();
   form.querySelector(".address").hidden = !esEnvio();
 
@@ -58,7 +75,7 @@ function updateSummary() {
   const envio = envioActual();
   const status = $("envio-status");
   if (esEnvio()) {
-    if (envio) status.textContent = `${C.envio.nombre} · ${C.envio.plazo} · ${fmt(envio.precio)}`;
+    if (envio) status.textContent = `${C.envio.nombre} · ${C.envio.plazo} · ${envio.gratis ? "¡Gratis con el pack x2!" : fmt(envio.precio)}`;
     else if (form.cp.value || form.provincia.value) status.textContent = "Completá provincia y código postal (4 dígitos) para calcular el envío.";
     else status.textContent = "";
   }
@@ -92,8 +109,11 @@ function updateSummary() {
     $("sum-envio").textContent = "Sin costo (retiro)";
     $("sum-total").textContent = fmt(neto);
   } else if (envio) {
-    $("sum-envio").textContent = fmt(envio.precio);
+    $("sum-envio").textContent = envio.gratis ? "Gratis 🎁" : fmt(envio.precio);
     $("sum-total").textContent = fmt(neto + envio.precio);
+  } else if (esEnvio() && C.tieneEnvioGratis(marcado("producto"))) {
+    $("sum-envio").textContent = "Gratis 🎁";
+    $("sum-total").textContent = fmt(neto);
   } else {
     $("sum-envio").textContent = esEnvio() ? "Ingresá tu código postal" : "Elegí cómo recibirlo";
     $("sum-total").textContent = fmt(neto) + " + envío";

@@ -59,7 +59,7 @@ async function crearPedido(req) {
 
   const producto = CONFIG.productos[v.producto];
   if (!producto) return json(400, { error: "Producto inválido" });
-  if (!CONFIG.variantes.includes(v.variante)) return json(400, { error: "Elegí la variante de tu teléfono" });
+  if (!CONFIG.varianteValida(v.variante, v.producto)) return json(400, { error: "Elegí la variante de tu teléfono" });
   const nombre = texto(v.nombre, 80);
   if (nombre.length < 3) return json(400, { error: "Nombre inválido" });
   const telefono = texto(v.telefono, 25);
@@ -86,7 +86,7 @@ async function crearPedido(req) {
     const costo = CONFIG.costoEnvio(v.provincia, v.cp);
     if (!costo) return json(400, { error: "No hacemos envíos a esa zona todavía" });
     zona = costo.zona;
-    envio = costo.precio;
+    envio = CONFIG.tieneEnvioGratis(v.producto) ? 0 : costo.precio; // pack x2: envío gratis
     direccion = { calle, depto: texto(v.depto, 30), localidad, provincia: v.provincia, cp: String(v.cp) };
     entrega = `${CONFIG.envio.nombre}: ${calle}${direccion.depto ? " " + direccion.depto : ""}, ${localidad}, ${CONFIG.provincias[v.provincia]} (CP ${v.cp})`;
   } else {
@@ -119,6 +119,8 @@ async function crearPedido(req) {
     descuento,
     total: producto.precio - descuento + envio,
     variante: v.variante,
+    varianteTexto: CONFIG.nombreVariante(v.variante, v.producto),
+    envioGratis: v.entrega === "envio" && CONFIG.tieneEnvioGratis(v.producto),
     nombre,
     telefono,
     email,

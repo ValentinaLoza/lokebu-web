@@ -34,9 +34,24 @@ async function cargar() {
     $("msg").textContent = `${data.pedidos.length} pedidos`;
     $("tabla").hidden = false;
     $("refresh").hidden = false;
+    cargarArrepentimientos();
   } catch (e) {
     $("msg").textContent = e.message;
   }
+}
+
+async function cargarArrepentimientos() {
+  try {
+    const res = await fetch("/api/arrepentimiento?admin=1", { headers: { "x-admin-token": token } });
+    if (!res.ok) return;
+    const { solicitudes } = await res.json();
+    $("arrep").hidden = solicitudes.length === 0;
+    $("arrep-lista").replaceChildren(...solicitudes.map((a) => el("li", {},
+      el("b", {}, a.codigo), ` · pedido ${a.pedido}${a.vinculado ? "" : " (no coincide con ningún pedido)"} · `,
+      `${a.nombre} · ${a.telefono} · ${a.email}`,
+      small(`${new Date(a.creado).toLocaleString("es-AR")}${a.motivo ? ` · Motivo: ${a.motivo}` : ""}`),
+    )));
+  } catch { /* la lista de pedidos sigue funcionando */ }
 }
 
 function celdaPago(p) {
@@ -66,8 +81,9 @@ function render(pedidos) {
 
     const tr = el("tr", {},
       el("td", {}, el("b", {}, p.id), small(new Date(p.creado).toLocaleString("es-AR"))),
-      el("td", {}, p.nombre, small(p.telefono), small(p.email)),
-      el("td", {}, `${p.producto} (${p.variante})`, small(`${money(p.total)} (envío ${money(p.envio)})`),
+      el("td", {}, p.nombre, small(p.telefono), small(p.email),
+        p.arrepentimiento ? small(`⚠ Arrepentimiento ${p.arrepentimiento.codigo}`, "small alerta") : null),
+      el("td", {}, `${p.producto} (${p.varianteTexto || p.variante})`, small(`${money(p.total)} (envío ${p.envioGratis ? "gratis" : money(p.envio)})`),
         p.cupon ? small(`Código ${p.cupon}: −${money(p.descuento)}`, "small ok-pago") : null),
       el("td", {}, p.entrega, p.comentarios ? small(`Nota: ${p.comentarios}`) : null),
       celdaPago(p),

@@ -84,3 +84,13 @@ document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
   aviso.textContent = `🎁 ${c.nombre} activado: ${c.porcentaje}% off en tu compra`;
   document.body.prepend(aviso);
 })();
+
+/* Data Fiscal de ARCA: se muestra cuando está cargado en tienda-config.js (dataFiscal.link e imagen). */
+(function () {
+  const C = window.LOKEBU;
+  const a = document.getElementById("data-fiscal");
+  if (!C || !a || !C.dataFiscal || !C.dataFiscal.link || !C.dataFiscal.imagen) return;
+  a.href = C.dataFiscal.link;
+  a.querySelector("img").src = C.dataFiscal.imagen;
+  a.hidden = false;
+})();
