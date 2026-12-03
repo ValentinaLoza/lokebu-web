@@ -489,3 +489,51 @@ footer{background:#0f0f0f;color:#fff;padding:36px 0 26px}.footer-wrap{display:fl
 .paso-link{color:var(--ink);font-weight:800;text-decoration:underline;white-space:nowrap}
 /* Pasos: los títulos arrancan a la misma altura aunque un texto sea más largo. */
 @media (min-width:901px){.step-card{justify-content:flex-start}.step-card .step-number{margin-bottom:72px}}
+
+/* ---------- Prueba social (ventas en Mercado Libre) ---------- */
+.stars{color:#f2b400;letter-spacing:1px}
+.hero-proof{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.88rem;color:var(--ink)}
+.hero-proof .stars{font-size:1rem}
+.pricing-proof{margin-top:-6px;font-size:.9rem;color:rgba(255,255,255,.82)}
+
+/* ---------- Barra de compra con WhatsApp integrado (celular) ---------- */
+.buybar-wa{flex:0 0 auto;width:46px;height:46px;margin-left:auto;border:0;border-radius:50%;background:#262626;display:grid;place-items:center;cursor:pointer}
+.buybar-wa svg{width:22px;height:22px;fill:var(--lime)}
+.buybar{gap:8px}.buybar-info b{white-space:nowrap}
+@media(max-width:900px){
+  /* Con la barra visible, WhatsApp vive adentro de la barra: nada flotante tapa el contenido. */
+  .has-buybar .whatsapp-float{opacity:0;pointer-events:none;transform:scale(.6);bottom:22px}
+  .whatsapp-float{transition:opacity .25s ease,transform .25s ease}
+}
+@media(max-width:620px){
+  .whatsapp-float{width:52px;height:52px;right:14px;bottom:14px}
+
+  /* Pantalla inicial: tarjeta más compacta para que precio y botón entren sin deslizar. */
+  .hero-v4{padding-top:18px}
+  .hero-stage{height:min(78vw,310px);margin-top:0}
+  .hero-stage::before{width:74%}
+  .stage-rings i{width:200px}
+  .card3d{width:min(150px,40vw)}
+  .stage-chip.chip-a{top:8%;left:3%}
+  .stage-chip.chip-b{top:42%;right:2%}
+  .stage-chip.chip-c{bottom:12%;left:3%}
+  .stage-hint{display:none}
+  .hero-body{display:flex;flex-direction:column}
+  .hero-body .hero-proof{order:1;margin-bottom:8px}
+  .hero-body .hero-price-line{order:2;margin-bottom:14px}
+  .hero-body .hero-actions{order:3}
+  .hero-body .lead{order:4;margin:22px 0 0}
+  .hero-body .hero-trust{order:5}
+}
+@media(max-width:620px){
+  .hero-v4{padding-top:12px}
+  .hero-v4 .eyebrow{font-size:.6rem;letter-spacing:.12em;margin-bottom:8px}
+  .hero-stage{height:min(62vw,240px)}
+  .hero-stage::before{width:62%}
+  .stage-rings i{width:170px}
+  .card3d{width:min(124px,34vw)}
+  .stage-chip.chip-a{top:4%}
+  .stage-chip.chip-c{bottom:6%}
+}
+@media(max-width:620px){.en-hero .whatsapp-float{opacity:0;pointer-events:none;transform:scale(.6)}}
+@media(max-width:360px){.buybar{padding-left:14px}.buybar .btn{padding:11px 14px}.buybar-wa{width:40px;height:40px}.buybar-info b{font-size:.86rem}}
