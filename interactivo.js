@@ -215,8 +215,9 @@
       const mostrar = pasoElCta && visibles.size === 0;
       bar.classList.toggle("is-visible", mostrar);
       bar.setAttribute("aria-hidden", String(!mostrar));
-      bar.querySelector("a").tabIndex = mostrar ? 0 : -1;
+      bar.querySelectorAll("a,button").forEach((el) => (el.tabIndex = mostrar ? 0 : -1));
       document.body.classList.toggle("has-buybar", mostrar);
+      document.body.classList.toggle("en-hero", !pasoElCta); // en celular, WhatsApp no tapa el botón principal
     });
     ocultan.forEach((el) => obs.observe(el));
   })();
